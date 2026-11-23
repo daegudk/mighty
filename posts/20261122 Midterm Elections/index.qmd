@@ -1,0 +1,485 @@
+---
+title: "Midterm Election of 2026: A 60 Year Perspective"
+author: "DK"
+execute:
+  message: false
+  warning: false
+  echo: false
+categories: [선거]
+---
+
+## 1. Objective
+
+Compare the congressional performance of the incumbent president's party in U.S. midterm elections from 1966 through 2026.
+
+Two charts are developed:
+
+1.  House of Representatives: net change in seats.
+
+2.  Senate: net change in seats.
+
+Historical percentile bands provide a benchmark for evaluating each election against the preceding midterm elections.
+
+Negative values indicate losses by the incumbent president's party.
+
+## 2. Historical data
+
+```{r}
+library(tidyverse)
+library(scales)
+
+elections <- tribble(
+  ~year, ~president, ~party, ~house, ~senate,
+  1966, "Lyndon Johnson", "Democrat", -47, -4,
+  1970, "Richard Nixon", "Republican", -12,  2,
+  1974, "Gerald Ford", "Republican", -48, -5,
+  1978, "Jimmy Carter", "Democrat", -15, -3,
+  1982, "Ronald Reagan", "Republican", -26,  1,
+  1986, "Ronald Reagan", "Republican", -5, -8,
+  1990, "George H.W. Bush", "Republican", -8, -1,
+  1994, "Bill Clinton", "Democrat", -54, -8,
+  1998, "Bill Clinton", "Democrat",  4,  0,
+  2002, "George W. Bush", "Republican",  8,  2,
+  2006, "George W. Bush", "Republican", -30, -6,
+  2010, "Barack Obama", "Democrat", -63, -6,
+  2014, "Barack Obama", "Democrat", -13, -9,
+  2018, "Donald Trump I", "Republican", -41,  2,
+  2022, "Joe Biden", "Democrat", -9,  1,
+  2026, "Donald Trump II", "Republican", -44, -9
+)
+
+elections <- elections |>
+  mutate(
+    party = factor(party,
+                   levels = c("Democrat", "Republican"))
+  )
+
+elections
+```
+
+## 3. Statistical methodology
+
+The 1966–2022 elections constitute the historical reference population (15 elections).
+
+The 2026 result is evaluated against this historical distribution.
+
+Percentile bands:
+
+-   10th–90th percentile: broad historical range.
+-   25th–75th percentile: central 50% of historical outcomes.
+-   50th percentile: historical median.
+
+The secondary Y-axis translates seat changes into historical percentile ranks.
+
+```{r}
+historical <- elections |>
+  filter(year < 2026)
+
+percentile_bands <- function(variable) {
+
+  values <- historical[[variable]]
+
+  tibble(
+    p10 = quantile(values, 0.10),
+    p25 = quantile(values, 0.25),
+    p50 = quantile(values, 0.50),
+    p75 = quantile(values, 0.75),
+    p90 = quantile(values, 0.90)
+  )
+}
+
+house_bands <- percentile_bands("house")
+senate_bands <- percentile_bands("senate")
+
+house_bands
+senate_bands
+```
+
+### Percentile transformation
+
+```{r}
+
+# Strictly monotonic transformation for secondary axis
+
+percentile_map <- function(x, reference) {
+
+  mu <- median(reference)
+  sigma <- IQR(reference) / 1.349
+
+  # Avoid zero scale
+  if (sigma == 0) sigma <- sd(reference)
+
+  50 + 25 * (x - mu) / sigma
+}
+
+inverse_percentile <- function(p, reference) {
+
+  mu <- median(reference)
+  sigma <- IQR(reference) / 1.349
+
+  if (sigma == 0) sigma <- sd(reference)
+
+  mu + (p - 50) * sigma / 25
+}
+
+```
+
+## 4. House of Representatives
+
+```{r}
+hb <- house_bands
+
+house_plot <- ggplot(elections,
+                     aes(x = year, y = house)) +
+
+  # Broad historical range
+  annotate("rect",
+           xmin = 1965, xmax = 2027,
+           ymin = hb$p10, ymax = hb$p90,
+           fill = "grey75", alpha = 0.35) +
+
+  # Central 50% historical range
+  annotate("rect",
+           xmin = 1965, xmax = 2027,
+           ymin = hb$p25, ymax = hb$p75,
+           fill = "steelblue", alpha = 0.18) +
+
+  # Historical median
+  geom_hline(yintercept = hb$p50,
+             linetype = "dashed",
+             linewidth = 0.8) +
+
+  # No-change reference
+  geom_hline(yintercept = 0,
+             color = "black",
+             linewidth = 0.5) +
+
+  # Seat changes
+  geom_line(color = "grey55", linewidth = 0.5) +
+
+  geom_point(aes(color = party),
+             size = 3.5) +
+
+  geom_text(aes(label = house),
+            nudge_y = 3,
+            size = 3,
+            check_overlap = TRUE) +
+
+  scale_color_manual(
+    values = c(
+      "Democrat" = "#2878B5",
+      "Republican" = "#C74747"
+    )
+  ) +
+
+  scale_x_continuous(
+    breaks = seq(1966, 2026, 4),
+    minor_breaks = NULL
+  ) +
+
+  scale_y_continuous(
+  name = "Net change in seats",
+  sec.axis = sec_axis(
+    ~ percentile_map(., historical$house),
+    name = "Historical percentile (approx.)",
+    breaks = seq(0, 100, 10)
+    )
+  ) +
+
+  labs(
+    title = "Midterm Elections: House Seat Changes",
+    subtitle = "Incumbent president's party | 1966–2026",
+    x = "Election year",
+    color = "President's party",
+    caption = paste(
+      "Grey band: 10th–90th percentile;",
+      "blue band: 25th–75th percentile;",
+      "dashed line: historical median.",
+      "Reference distribution: 1966–2022."
+    )
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    legend.position = "bottom",
+    plot.title = element_text(face = "bold"),
+    panel.grid.minor = element_blank()
+  )
+
+house_plot
+
+```
+
+## 5. Senate
+
+```{r}
+sb <- senate_bands
+
+senate_plot <- ggplot(elections,
+                      aes(x = year, y = senate)) +
+
+  annotate("rect",
+           xmin = 1965, xmax = 2027,
+           ymin = sb$p10, ymax = sb$p90,
+           fill = "grey75", alpha = 0.35) +
+
+  annotate("rect",
+           xmin = 1965, xmax = 2027,
+           ymin = sb$p25, ymax = sb$p75,
+           fill = "steelblue", alpha = 0.18) +
+
+  geom_hline(yintercept = sb$p50,
+             linetype = "dashed",
+             linewidth = 0.8) +
+
+  geom_hline(yintercept = 0,
+             color = "black",
+             linewidth = 0.5) +
+
+  geom_line(color = "grey55", linewidth = 0.5) +
+
+  geom_point(aes(color = party),
+             size = 3.5) +
+
+  geom_text(aes(label = senate),
+            nudge_y = 0.7,
+            size = 3,
+            check_overlap = TRUE) +
+
+  scale_color_manual(
+    values = c(
+      "Democrat" = "#2878B5",
+      "Republican" = "#C74747"
+    )
+  ) +
+
+  scale_x_continuous(
+    breaks = seq(1966, 2026, 4),
+    minor_breaks = NULL
+  ) +
+
+  scale_y_continuous(
+  name = "Net change in seats",
+  sec.axis = sec_axis(
+    ~ percentile_map(., historical$house),
+    name = "Historical percentile (approx.)",
+    breaks = seq(0, 100, 10)
+    )
+  ) +
+
+  labs(
+    title = "Midterm Elections: Senate Seat Changes",
+    subtitle = "Incumbent president's party | 1966–2026",
+    x = "Election year",
+    color = "President's party",
+    caption = paste(
+      "Grey band: 10th–90th percentile;",
+      "blue band: 25th–75th percentile;",
+      "dashed line: historical median.",
+      "Reference distribution: 1966–2022."
+    )
+  ) +
+
+  theme_minimal(base_size = 12) +
+
+  theme(
+    legend.position = "bottom",
+    plot.title = element_text(face = "bold"),
+    panel.grid.minor = element_blank()
+  )
+
+senate_plot
+```
+
+## 6. Numerical comparison
+
+```{r}
+comparison <- elections |>
+  filter(year == 2026) |>
+  mutate(
+    house_percentile =
+      percentile_map(house, historical$house),
+    senate_percentile =
+      percentile_map(senate, historical$senate)
+  ) |>
+  select(
+    year, president, party,
+    house, house_percentile,
+    senate, senate_percentile
+  )
+
+comparison
+```
+
+## 7. Interpretation
+
+### The Calculation
+
+```{r}
+
+library(tidyverse)
+
+# Convert House and Senate into a common format
+election_long <- elections |>
+  pivot_longer(
+    cols = c(house, senate),
+    names_to = "chamber",
+    values_to = "change"
+  ) |>
+  mutate(
+    chamber = recode(
+      chamber,
+      house = "House",
+      senate = "Senate"
+    ),
+    party = factor(
+      party,
+      levels = c("Democrat", "Republican")
+    )
+  )
+
+# Historical observations only
+historical <- election_long |>
+  filter(year < 2026)
+
+# 2026 results
+current <- election_long |>
+  filter(year == 2026)
+```
+
+### House of Representatives
+
+```{r}
+ggplot() +
+  geom_boxplot(
+    data = historical |> filter(chamber == "House"),
+    aes(x = party, y = change, fill = party),
+    width = 0.5,
+    alpha = 0.3
+  ) +
+  geom_jitter(
+    data = historical |> filter(chamber == "House"),
+    aes(x = party, y = change),
+    width = 0.08,
+    size = 2.5,
+    alpha = 0.7
+  ) +
+  geom_point(
+    data = current |> filter(chamber == "House"),
+    aes(x = party, y = change),
+    shape = 23,
+    size = 5,
+    fill = "red",
+    color = "red"
+  ) +
+  scale_fill_manual(values = c(
+    "Democrat" = "steelblue",
+    "Republican" = "tomato"
+  )) +
+  labs(
+    title = "House: Midterm Seat Changes",
+    subtitle = "Historical results by incumbent president's party",
+    x = "Incumbent president's party",
+    y = "Net change in House seats",
+    caption = "Historical results: 1966–2022. Red diamond: 2026."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold")
+  )
+```
+
+### The Senate
+
+```{r}
+ggplot() +
+  geom_boxplot(
+    data = historical |> filter(chamber == "Senate"),
+    aes(x = party, y = change, fill = party),
+    width = 0.5,
+    alpha = 0.3
+  ) +
+  geom_jitter(
+    data = historical |> filter(chamber == "Senate"),
+    aes(x = party, y = change),
+    width = 0.08,
+    size = 2.5,
+    alpha = 0.7
+  ) +
+  geom_point(
+    data = current |> filter(chamber == "Senate"),
+    aes(x = party, y = change),
+    shape = 23,
+    size = 5,
+    fill = "red",
+    color = "red"
+  ) +
+  scale_fill_manual(values = c(
+    "Democrat" = "steelblue",
+    "Republican" = "tomato"
+  )) +
+  labs(
+    title = "Senate: Midterm Seat Changes",
+    subtitle = "Historical results by incumbent president's party",
+    x = "Incumbent president's party",
+    y = "Net change in Senate seats",
+    caption = "Historical results: 1966–2022. Red diamond: 2026."
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold")
+  )
+```
+
+### Interpretation of Historical Midterm Election Results
+
+The chart illustrates the net change in U.S. House of Representatives seats for the party holding the presidency at the time of each midterm election.
+
+The results are separated into two distributions according to whether the sitting president was a Democrat or a Republican. Each boxplot represents the 25th, 50th (median), and 75th percentiles of historical outcomes. The red diamond identifies the 2026 Midterm Election result.
+
+**Several observations emerge from the historical distribution:**
+
+1.  **Net seat gains by the incumbent president's party are exceptionally rare.** Since 1962, this has occurred only twice:
+
+    -   1998: +4 seats under President Bill Clinton.
+
+    -   2002: +8 seats under President George W. Bush.
+
+2.  **Outcomes appear more variable under Democratic presidents.** The historical distribution shows two apparent groupings: relatively modest losses, generally around 10 seats, and substantially larger losses, approaching 50 seats or more. The large losses in 1994 and 2010 contribute considerably to this variation.
+
+3.  **The 2026 result falls outside the historical interquartile range (IQR) for Republican administrations.** This indicates that the loss was greater than that experienced in the middle 50% of comparable historical elections.
+
+4.  **The 2026 result is historically significant in absolute terms.** When compared with the overall historical record since 1962, the loss ranks among the five largest midterm House seat losses experienced by a president's party.
+
+**Interpretation:** A lower percentile indicates a larger electoral setback for the incumbent president's party. Thus, the 2026 result represents an unusually unfavorable midterm outcome for the Republican Party, both relative to previous Republican administrations and in the broader historical context.
+
+::: callout-important
+The Senate Result will not be discussed, due to its limited data, since only 1/3 of the Senate is re-elected
+:::
+
+The House and Senate should be interpreted separately because the number of seats contested, electoral geography, and incumbency patterns differ between chambers.
+
+In particular, Senate results have greater variability because only approximately one-third of the chamber is normally contested in each midterm.
+
+## 8. Data sources
+
+Historical data:
+
+-   [The American Presidency Project – Seats gained/lost in midterm elections](https://www.presidency.ucsb.edu/statistics/data/seats-congress-gainedlost-the-presidents-party-mid-term-elections)
+
+-   [U.S. House History – Party Divisions](https://history.house.gov/Institution/Party-Divisions/Party-Divisions/)
+
+-   [U.S. Senate History – Party Division](https://www.senate.gov/history/partydiv.htm)
+
+2026 results:
+
+-   [Associated Press – 2026 congressional results](https://apnews.com/)
+
+-   [The Guardian – November 22, 2026 House results](https://www.theguardian.com/us-news/2026/nov/22/house-democrats-historic-sweep)
+
+**Data convention:** Seat changes represent the net change in the incumbent president's party's congressional representation. Independents are attributed to the party with which they caucus. The 2026 figures are based on November 22 reporting and remain subject to final certification.
+
+------------------------------------------------------------------------

@@ -102,6 +102,76 @@
     "href": "index.html",
     "title": "Mighty 80",
     "section": "",
-    "text": "Amadeus\n\n\n\n음악\n\n\n\n\n\n\n\n\n\nNov 20, 2026\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nNot Korean?\n\n\n\n언어\n\n\n\n\n\n\n\n\n\nNov 17, 2026\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nLife’s Struggle\n\n\n\n선택\n\n\n\n\n\n\n\n\n\nNov 16, 2026\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nintro\n\n\n\n\n\n\n\n\n\nNov 1, 2026\n\n\nDK\n\n\n\n\n\nNo matching items"
+    "text": "Midterm Election of 2026: A 60 Year Perspective\n\n\n\n선거\n\n\n\n\n\n\n\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nAmadeus\n\n\n\n음악\n\n\n\n\n\n\n\n\n\nNov 20, 2026\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nNot Korean?\n\n\n\n언어\n\n\n\n\n\n\n\n\n\nNov 17, 2026\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nLife’s Struggle\n\n\n\n선택\n\n\n\n\n\n\n\n\n\nNov 16, 2026\n\n\nDK\n\n\n\n\n\n\n\n\n\n\n\n\nWelcome To My Blog\n\n\n\nintro\n\n\n\n\n\n\n\n\n\nNov 1, 2026\n\n\nDK\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#objective",
+    "href": "posts/20261122 Midterm Elections/index.html#objective",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "",
+    "text": "Compare the congressional performance of the incumbent president’s party in U.S. midterm elections from 1966 through 2026.\nTwo charts are developed:\n\nHouse of Representatives: net change in seats.\nSenate: net change in seats.\n\nHistorical percentile bands provide a benchmark for evaluating each election against the preceding midterm elections.\nNegative values indicate losses by the incumbent president’s party."
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#historical-data",
+    "href": "posts/20261122 Midterm Elections/index.html#historical-data",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "2. Historical data",
+    "text": "2. Historical data\n\n\n# A tibble: 16 × 5\n    year president        party      house senate\n   &lt;dbl&gt; &lt;chr&gt;            &lt;fct&gt;      &lt;dbl&gt;  &lt;dbl&gt;\n 1  1966 Lyndon Johnson   Democrat     -47     -4\n 2  1970 Richard Nixon    Republican   -12      2\n 3  1974 Gerald Ford      Republican   -48     -5\n 4  1978 Jimmy Carter     Democrat     -15     -3\n 5  1982 Ronald Reagan    Republican   -26      1\n 6  1986 Ronald Reagan    Republican    -5     -8\n 7  1990 George H.W. Bush Republican    -8     -1\n 8  1994 Bill Clinton     Democrat     -54     -8\n 9  1998 Bill Clinton     Democrat       4      0\n10  2002 George W. Bush   Republican     8      2\n11  2006 George W. Bush   Republican   -30     -6\n12  2010 Barack Obama     Democrat     -63     -6\n13  2014 Barack Obama     Democrat     -13     -9\n14  2018 Donald Trump I   Republican   -41      2\n15  2022 Joe Biden        Democrat      -9      1\n16  2026 Donald Trump II  Republican   -44     -9"
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#statistical-methodology",
+    "href": "posts/20261122 Midterm Elections/index.html#statistical-methodology",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "3. Statistical methodology",
+    "text": "3. Statistical methodology\nThe 1966–2022 elections constitute the historical reference population (15 elections).\nThe 2026 result is evaluated against this historical distribution.\nPercentile bands:\n\n10th–90th percentile: broad historical range.\n25th–75th percentile: central 50% of historical outcomes.\n50th percentile: historical median.\n\nThe secondary Y-axis translates seat changes into historical percentile ranks.\n\n\n# A tibble: 1 × 5\n    p10   p25   p50   p75   p90\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 -51.6   -44   -15  -8.5 0.400\n\n\n# A tibble: 1 × 5\n    p10   p25   p50   p75   p90\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1    -8    -6    -3     1     2\n\n\n\nPercentile transformation"
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#house-of-representatives",
+    "href": "posts/20261122 Midterm Elections/index.html#house-of-representatives",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "4. House of Representatives",
+    "text": "4. House of Representatives"
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#senate",
+    "href": "posts/20261122 Midterm Elections/index.html#senate",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "5. Senate",
+    "text": "5. Senate"
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#numerical-comparison",
+    "href": "posts/20261122 Midterm Elections/index.html#numerical-comparison",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "6. Numerical comparison",
+    "text": "6. Numerical comparison\n\n\n# A tibble: 1 × 7\n   year president       party    house house_percentile senate senate_percentile\n  &lt;dbl&gt; &lt;chr&gt;           &lt;fct&gt;    &lt;dbl&gt;            &lt;dbl&gt;  &lt;dbl&gt;             &lt;dbl&gt;\n1  2026 Donald Trump II Republi…   -44             22.5     -9              21.1"
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#interpretation",
+    "href": "posts/20261122 Midterm Elections/index.html#interpretation",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "7. Interpretation",
+    "text": "7. Interpretation\n\nThe Calculation\n\n\nHouse of Representatives\n\n\n\n\n\n\n\n\n\n\n\nThe Senate\n\n\n\n\n\n\n\n\n\n\n\nInterpretation of Historical Midterm Election Results\nThe chart illustrates the net change in U.S. House of Representatives seats for the party holding the presidency at the time of each midterm election.\nThe results are separated into two distributions according to whether the sitting president was a Democrat or a Republican. Each boxplot represents the 25th, 50th (median), and 75th percentiles of historical outcomes. The red diamond identifies the 2026 Midterm Election result.\nSeveral observations emerge from the historical distribution:\n\nNet seat gains by the incumbent president’s party are exceptionally rare. Since 1962, this has occurred only twice:\n\n1998: +4 seats under President Bill Clinton.\n2002: +8 seats under President George W. Bush.\n\nOutcomes appear more variable under Democratic presidents. The historical distribution shows two apparent groupings: relatively modest losses, generally around 10 seats, and substantially larger losses, approaching 50 seats or more. The large losses in 1994 and 2010 contribute considerably to this variation.\nThe 2026 result falls outside the historical interquartile range (IQR) for Republican administrations. This indicates that the loss was greater than that experienced in the middle 50% of comparable historical elections.\nThe 2026 result is historically significant in absolute terms. When compared with the overall historical record since 1962, the loss ranks among the five largest midterm House seat losses experienced by a president’s party.\n\nInterpretation: A lower percentile indicates a larger electoral setback for the incumbent president’s party. Thus, the 2026 result represents an unusually unfavorable midterm outcome for the Republican Party, both relative to previous Republican administrations and in the broader historical context.\n\n\n\n\n\n\nImportant\n\n\n\nThe Senate Result will not be discussed, due to its limited data, since only 1/3 of the Senate is re-elected\n\n\nThe House and Senate should be interpreted separately because the number of seats contested, electoral geography, and incumbency patterns differ between chambers.\nIn particular, Senate results have greater variability because only approximately one-third of the chamber is normally contested in each midterm."
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#data-sources",
+    "href": "posts/20261122 Midterm Elections/index.html#data-sources",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "8. Data sources",
+    "text": "8. Data sources\nHistorical data:\n\nThe American Presidency Project – Seats gained/lost in midterm elections\nU.S. House History – Party Divisions\nU.S. Senate History – Party Division\n\n2026 results:\n\nAssociated Press – 2026 congressional results\nThe Guardian – November 22, 2026 House results\n\nData convention: Seat changes represent the net change in the incumbent president’s party’s congressional representation. Independents are attributed to the party with which they caucus. The 2026 figures are based on November 22 reporting and remain subject to final certification."
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html",
+    "href": "posts/20261122 Midterm Elections/index.html",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "",
+    "text": "Compare the congressional performance of the incumbent president’s party in U.S. midterm elections from 1966 through 2026.\nTwo charts are developed:\n\nHouse of Representatives: net change in seats.\nSenate: net change in seats.\n\nHistorical percentile bands provide a benchmark for evaluating each election against the preceding midterm elections.\nNegative values indicate losses by the incumbent president’s party."
+  },
+  {
+    "objectID": "posts/20261122 Midterm Elections/index.html#bonus-data",
+    "href": "posts/20261122 Midterm Elections/index.html#bonus-data",
+    "title": "Midterm Election of 2026: A 60 Year Perspective",
+    "section": "Bonus Data",
+    "text": "Bonus Data\n\n\n\n\n\n\n\n\n\n\nSeparted by the House and the Senate"
   }
 ]

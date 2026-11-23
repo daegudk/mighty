@@ -296,5 +296,202 @@
   <guid>https://daegudk.github.io/mighty/posts/welcome/</guid>
   <pubDate>Sun, 01 Nov 2026 06:00:00 GMT</pubDate>
 </item>
+<item>
+  <title>Midterm Election of 2026: A 60 Year Perspective</title>
+  <dc:creator>DK </dc:creator>
+  <link>https://daegudk.github.io/mighty/posts/20261122 Midterm Elections/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="objective" class="level2">
+<h2 class="anchored" data-anchor-id="objective">1. Objective</h2>
+<p>Compare the congressional performance of the incumbent president’s party in U.S. midterm elections from 1966 through 2026.</p>
+<p>Two charts are developed:</p>
+<ol type="1">
+<li><p>House of Representatives: net change in seats.</p></li>
+<li><p>Senate: net change in seats.</p></li>
+</ol>
+<p>Historical percentile bands provide a benchmark for evaluating each election against the preceding midterm elections.</p>
+<p>Negative values indicate losses by the incumbent president’s party.</p>
+</section>
+<section id="historical-data" class="level2">
+<h2 class="anchored" data-anchor-id="historical-data">2. Historical data</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 16 × 5
+    year president        party      house senate
+   &lt;dbl&gt; &lt;chr&gt;            &lt;fct&gt;      &lt;dbl&gt;  &lt;dbl&gt;
+ 1  1966 Lyndon Johnson   Democrat     -47     -4
+ 2  1970 Richard Nixon    Republican   -12      2
+ 3  1974 Gerald Ford      Republican   -48     -5
+ 4  1978 Jimmy Carter     Democrat     -15     -3
+ 5  1982 Ronald Reagan    Republican   -26      1
+ 6  1986 Ronald Reagan    Republican    -5     -8
+ 7  1990 George H.W. Bush Republican    -8     -1
+ 8  1994 Bill Clinton     Democrat     -54     -8
+ 9  1998 Bill Clinton     Democrat       4      0
+10  2002 George W. Bush   Republican     8      2
+11  2006 George W. Bush   Republican   -30     -6
+12  2010 Barack Obama     Democrat     -63     -6
+13  2014 Barack Obama     Democrat     -13     -9
+14  2018 Donald Trump I   Republican   -41      2
+15  2022 Joe Biden        Democrat      -9      1
+16  2026 Donald Trump II  Republican   -44     -9</code></pre>
+</div>
+</div>
+</section>
+<section id="statistical-methodology" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-methodology">3. Statistical methodology</h2>
+<p>The 1966–2022 elections constitute the historical reference population (15 elections).</p>
+<p>The 2026 result is evaluated against this historical distribution.</p>
+<p>Percentile bands:</p>
+<ul>
+<li>10th–90th percentile: broad historical range.</li>
+<li>25th–75th percentile: central 50% of historical outcomes.</li>
+<li>50th percentile: historical median.</li>
+</ul>
+<p>The secondary Y-axis translates seat changes into historical percentile ranks.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+    p10   p25   p50   p75   p90
+  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1 -51.6   -44   -15  -8.5 0.400</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+    p10   p25   p50   p75   p90
+  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+1    -8    -6    -3     1     2</code></pre>
+</div>
+</div>
+<section id="percentile-transformation" class="level3">
+<h3 class="anchored" data-anchor-id="percentile-transformation">Percentile transformation</h3>
+</section>
+</section>
+<section id="house-of-representatives" class="level2">
+<h2 class="anchored" data-anchor-id="house-of-representatives">4. House of Representatives</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://daegudk.github.io/mighty/posts/20261122 Midterm Elections/index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="senate" class="level2">
+<h2 class="anchored" data-anchor-id="senate">5. Senate</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://daegudk.github.io/mighty/posts/20261122 Midterm Elections/index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="numerical-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="numerical-comparison">6. Numerical comparison</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 7
+   year president       party    house house_percentile senate senate_percentile
+  &lt;dbl&gt; &lt;chr&gt;           &lt;fct&gt;    &lt;dbl&gt;            &lt;dbl&gt;  &lt;dbl&gt;             &lt;dbl&gt;
+1  2026 Donald Trump II Republi…   -44             22.5     -9              21.1</code></pre>
+</div>
+</div>
+</section>
+<section id="interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation">7. Interpretation</h2>
+<section id="the-calculation" class="level3">
+<h3 class="anchored" data-anchor-id="the-calculation">The Calculation</h3>
+</section>
+<section id="house-of-representatives-1" class="level3">
+<h3 class="anchored" data-anchor-id="house-of-representatives-1">House of Representatives</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://daegudk.github.io/mighty/posts/20261122 Midterm Elections/index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-senate" class="level3">
+<h3 class="anchored" data-anchor-id="the-senate">The Senate</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://daegudk.github.io/mighty/posts/20261122 Midterm Elections/index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="interpretation-of-historical-midterm-election-results" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation-of-historical-midterm-election-results">Interpretation of Historical Midterm Election Results</h3>
+<p>The chart illustrates the net change in U.S. House of Representatives seats for the party holding the presidency at the time of each midterm election.</p>
+<p>The results are separated into two distributions according to whether the sitting president was a Democrat or a Republican. Each boxplot represents the 25th, 50th (median), and 75th percentiles of historical outcomes. The red diamond identifies the 2026 Midterm Election result.</p>
+<p><strong>Several observations emerge from the historical distribution:</strong></p>
+<ol type="1">
+<li><p><strong>Net seat gains by the incumbent president’s party are exceptionally rare.</strong> Since 1962, this has occurred only twice:</p>
+<ul>
+<li><p>1998: +4 seats under President Bill Clinton.</p></li>
+<li><p>2002: +8 seats under President George W. Bush.</p></li>
+</ul></li>
+<li><p><strong>Outcomes appear more variable under Democratic presidents.</strong> The historical distribution shows two apparent groupings: relatively modest losses, generally around 10 seats, and substantially larger losses, approaching 50 seats or more. The large losses in 1994 and 2010 contribute considerably to this variation.</p></li>
+<li><p><strong>The 2026 result falls outside the historical interquartile range (IQR) for Republican administrations.</strong> This indicates that the loss was greater than that experienced in the middle 50% of comparable historical elections.</p></li>
+<li><p><strong>The 2026 result is historically significant in absolute terms.</strong> When compared with the overall historical record since 1962, the loss ranks among the five largest midterm House seat losses experienced by a president’s party.</p></li>
+</ol>
+<p><strong>Interpretation:</strong> A lower percentile indicates a larger electoral setback for the incumbent president’s party. Thus, the 2026 result represents an unusually unfavorable midterm outcome for the Republican Party, both relative to previous Republican administrations and in the broader historical context.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Senate Result will not be discussed, due to its limited data, since only 1/3 of the Senate is re-elected</p>
+</div>
+</div>
+<p>The House and Senate should be interpreted separately because the number of seats contested, electoral geography, and incumbency patterns differ between chambers.</p>
+<p>In particular, Senate results have greater variability because only approximately one-third of the chamber is normally contested in each midterm.</p>
+</section>
+</section>
+<section id="data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources">8. Data sources</h2>
+<p>Historical data:</p>
+<ul>
+<li><p><a href="https://www.presidency.ucsb.edu/statistics/data/seats-congress-gainedlost-the-presidents-party-mid-term-elections">The American Presidency Project – Seats gained/lost in midterm elections</a></p></li>
+<li><p><a href="https://history.house.gov/Institution/Party-Divisions/Party-Divisions/">U.S. House History – Party Divisions</a></p></li>
+<li><p><a href="https://www.senate.gov/history/partydiv.htm">U.S. Senate History – Party Division</a></p></li>
+</ul>
+<p>2026 results:</p>
+<ul>
+<li><p><a href="https://apnews.com/">Associated Press – 2026 congressional results</a></p></li>
+<li><p><a href="https://www.theguardian.com/us-news/2026/nov/22/house-democrats-historic-sweep">The Guardian – November 22, 2026 House results</a></p></li>
+</ul>
+<p><strong>Data convention:</strong> Seat changes represent the net change in the incumbent president’s party’s congressional representation. Independents are attributed to the party with which they caucus. The 2026 figures are based on November 22 reporting and remain subject to final certification.</p>
+<hr>
+
+
+</section>
+
+ ]]></description>
+  <category>선거</category>
+  <guid>https://daegudk.github.io/mighty/posts/20261122 Midterm Elections/</guid>
+  <pubDate>Mon, 23 Nov 2026 04:06:42 GMT</pubDate>
+</item>
 </channel>
 </rss>
