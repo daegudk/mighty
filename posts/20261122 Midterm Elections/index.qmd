@@ -1,6 +1,8 @@
 ---
 title: "Midterm Election of 2026: A 60 Year Perspective"
 author: "DK"
+date: "2026-11-22"
+draft: yes
 execute:
   message: false
   warning: false
